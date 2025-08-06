@@ -1,0 +1,107 @@
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class premutation
+ {
+
+    public static void main(String[] args)
+     {
+        String s, s2;
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter the first string");
+        s = sc.nextLine().toLowerCase(); 
+
+        System.out.println("Enter the second string");
+        s2 = sc.nextLine().toLowerCase();
+
+        int[] freq = new int[26];
+        for (int i = 0; i < s.length(); i++) 
+        {
+            char ch = s.charAt(i);
+            if (Character.isLetter(ch))
+             {
+                freq[ch - 'a']++;
+            }
+        }
+
+        int[] freq2 = new int[26];
+        for (int i = 0; i < s2.length(); i++) 
+        {
+            char ch1 = s2.charAt(i);
+            if (Character.isLetter(ch1))
+             {
+                freq2[ch1 - 'a']++;
+            }
+        }
+
+        System.out.println("Character frequency array of \"" + s + "\":");
+        System.out.println(Arrays.toString(freq));
+
+         System.out.println("Character frequency array of \"" + s2 + "\":");
+        System.out.println(Arrays.toString(freq2));
+
+        createfrequency(s, s2);
+        sc.close();
+    }
+
+    public static void createfrequency(String s1, String s2) 
+    {
+        int len1 = s1.length();
+        int len2 = s2.length();
+
+        if (len1 > len2) 
+        {
+            System.out.println("No permutation possible (s1 is longer than s2)");
+            System.out.println("false");
+            return;
+        }
+
+        int[] s1Count = new int[26];
+        for (int i = 0; i < len1; i++) 
+        {
+            char ch = s1.charAt(i);
+            if (Character.isLetter(ch)) 
+            {
+                s1Count[ch - 'a']++;
+            }
+        }
+
+        boolean found = false;  
+
+        for (int i = 0; i <= len2 - len1; i++)
+         {
+            String window = s2.substring(i, i + len1);
+            int[] windowCount = new int[26];
+            boolean valid = true;
+
+            for (int j = 0; j < len1; j++)
+             {
+                char ch = window.charAt(j);
+                if (Character.isLetter(ch))
+                 {
+                    windowCount[ch - 'a']++;
+                } 
+                else
+                 {
+                    valid = false;
+                    break;
+                }
+            }
+
+            if (!valid) continue;
+
+            if (Arrays.equals(s1Count, windowCount))
+             {
+                System.out.println("Permutation found: \"" + window + "\" at index " + i);
+                found = true;  
+            } 
+            else
+             {
+                System.out.println("Not a match: \"" + window + "\"");
+            }
+        }
+
+        System.out.println(found); 
+    }
+}
